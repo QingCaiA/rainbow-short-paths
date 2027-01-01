@@ -1,8 +1,10 @@
-# Packing short rainbow paths with prescribed colour counts
+# Simultaneous bounds on short rainbow paths under colour quotas
 
 [中文摘要](README.zh-CN.md) · [Paper and proofs in Chinese](PAPER.md) · [Claim map](CLAIMS.md) · [Prior work](PRIORITY.md) · [Verification log](verification/check.txt)
 
-**One colouring works for every set of poles.** At $n\ge12288k^{4/3}$ every ordered list of $k\ge1$ nonnegative colour counts summing to $\binom n2$ can be realized on $K_n$ so that, in every rainbow subgraph, at most $2s-1$ pairwise edge-disjoint paths of length one or two can join distinct members of any set of $s\ge1$ poles. Internal vertices may coincide or be poles themselves. The least eventual threshold for this simultaneous restriction is [of order $k^{4/3}$](Rainbow/Uniform.lean#L44).
+One colouring can limit the number of short paths in every rainbow subgraph simultaneously. For any set of $s\ge1$ designated vertices, called poles, at most $2s-1$ pairwise edge-disjoint paths of length one or two can join distinct poles. Internal vertices may coincide or be poles themselves.
+
+For every $k\ge1$ and $n\ge12288k^{4/3}$, every ordered list of $k$ nonnegative integers summing to $\binom n2$ admits such a colouring of $K_n$ with those exact colour counts. The least eventual threshold for this simultaneous restriction is [of order $k^{4/3}$](Rainbow/Uniform.lean#L44).
 
 ## Individual graphs
 
@@ -17,7 +19,7 @@ $$
 
 For $K_{3,6}$, the nine original vertices support eighteen two-edge paths after subdivision. The limit is seventeen. Every pair in the subdivided graph has at most one common neighbour, and every vertex subset satisfies the earlier numerical palette test. [Boundary proofs](Rainbow/Boundary.lean)
 
-## What drives the bounds
+## Packing bound and matching constructions
 
 * [Common labels](Rainbow/Fence.lean) in the [book construction](https://github.com/QingCaiA/rainbow-book-quotas/tree/63770dba3aa99f14d206d3d3ae99503dfb4b5ed1) give a joint [injective assignment](Rainbow/PackingLaw.lean#L24). Its [converse](Rainbow/Sharp.lean#L123) for one-subdivisions concerns the unrestricted template, with no prescribed counts. Equality is attainable at every pole count at least two. Paths of length three have [no analogous bound](Rainbow/Limits.lean#L54) in this template.
 * A [finite mass estimate](Rainbow/SparseBound.lean#L36) allows pairs with no hitting list at all. The exceptional relation has bounded four-fold common neighbourhoods in both directions. A fourth-moment estimate controls exceptional observers in each layer and the rectangular incidence count in the final layer.
